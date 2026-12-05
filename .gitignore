@@ -3,6 +3,7 @@ AGENTS.md
 AGENT.md
 .vscode/
 .idea/
+artifacts/
 
 # Локальные секреты
 .env
