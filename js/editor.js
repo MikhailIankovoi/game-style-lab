@@ -2,6 +2,7 @@ import { styles, environments, palettes, lights, defaults, normalize, styleName 
 import { getProjects, saveProject } from './storage.js';
 import { drawScene } from './scene.js';
 import { createElement, fillSelect } from './common.js';
+import { initColorControls } from './color-controls.js';
 
 function initEditor() {
     const params = new URLSearchParams(location.search);
@@ -27,6 +28,7 @@ function initEditor() {
     fillSelect(environment, Object.entries(environments));
     fillSelect(palette, Object.entries(palettes).map(([id, p]) => [id, p.name]));
     fillSelect(lighting, Object.entries(lights));
+    const colorControls = initColorControls(form.querySelector('.scene-color-controls'), palette, 'editor', settingsChanged);
 
     function readSettings() {
         return normalize({
@@ -35,7 +37,8 @@ function initEditor() {
             palette: palette.value,
             lighting: lighting.value,
             fog: fog.checked,
-            hero: hero.checked
+            hero: hero.checked,
+            ...colorControls.read()
         });
     }
 
@@ -46,6 +49,7 @@ function initEditor() {
         lighting.value = s.lighting;
         fog.checked = s.fog;
         hero.checked = s.hero;
+        colorControls.apply(s);
         render();
     }
 
@@ -57,7 +61,7 @@ function initEditor() {
         document.querySelector('#preview-light').textContent = lights[s.lighting];
         document.querySelector('#preview-palette').textContent = palettes[s.palette].name;
         const swatches = document.querySelector('#swatches');
-        swatches.replaceChildren(...palettes[s.palette].colors.map(c => {
+        swatches.replaceChildren(...s.colors.map(c => {
             const span = createElement('span');
             span.style.backgroundColor = c;
             span.title = c;
@@ -81,10 +85,13 @@ function initEditor() {
             event.returnValue = '';
         }
     });
-    form.addEventListener('change', () => {
+    function settingsChanged() {
         render();
         status.textContent = '';
-    });
+    }
+    for (const input of [style, environment, lighting, fog, hero]) {
+        input.addEventListener('change', settingsChanged);
+    }
     document.querySelector('#reset').addEventListener('click', () => {
         applySettings(defaults);
         status.textContent = 'Настройки сброшены.';

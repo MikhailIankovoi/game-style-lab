@@ -2,6 +2,7 @@ import { styles, environments, palettes, lights, defaults } from './data.js';
 import { getProjects } from './storage.js';
 import { drawScene } from './scene.js';
 import { fillSelect } from './common.js';
+import { initColorControls } from './color-controls.js';
 
 function initCompare() {
     let projects = [];
@@ -24,6 +25,7 @@ function initCompare() {
         fillSelect(environment, Object.entries(environments));
         fillSelect(palette, Object.entries(palettes).map(([id, p]) => [id, p.name]));
         fillSelect(lighting, Object.entries(lights));
+        const colorControls = initColorControls(panel.querySelector('.scene-color-controls'), palette, `compare-${index}`, settingsChanged);
 
         function render() {
             drawScene(panel.querySelector('canvas'), {
@@ -32,7 +34,8 @@ function initCompare() {
                 palette: palette.value,
                 lighting: lighting.value,
                 fog: fog.checked,
-                hero: hero.checked
+                hero: hero.checked,
+                ...colorControls.read()
             });
         }
 
@@ -43,6 +46,7 @@ function initCompare() {
             lighting.value = s.lighting;
             fog.checked = s.fog;
             hero.checked = s.hero;
+            colorControls.apply(s);
             render();
         }
         const initial = index === 0 ? projects.find(p => p.id === params.get('project')) : undefined;
@@ -56,11 +60,12 @@ function initCompare() {
                 apply(p.settings);
             }
         });
-        for (const input of [style, environment, palette, lighting, fog, hero]) {
-            input.addEventListener('change', () => {
-                projectSelect.value = '';
-                render();
-            });
+        function settingsChanged() {
+            projectSelect.value = '';
+            render();
+        }
+        for (const input of [style, environment, lighting, fog, hero]) {
+            input.addEventListener('change', settingsChanged);
         }
     }
 }

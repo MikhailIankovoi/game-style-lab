@@ -57,21 +57,40 @@ export const defaults = {
     palette: 'forest',
     lighting: 'day',
     fog: false,
-    hero: true
+    hero: true,
+    colors: null,
+    saturation: 100,
+    contrast: 100,
+    brightness: 100
 };
 
 export function normalize(value = {}) {
     if (!value || typeof value !== 'object') {
         value = {};
     }
+    const palette = Object.hasOwn(palettes, value.palette) ? value.palette : defaults.palette;
+    // Старые проекты и неверные HEX-значения получают цвета готовой палитры.
+    const colors = palettes[palette].colors.map((color, index) => {
+        const custom = Array.isArray(value.colors) ? value.colors[index] : undefined;
+        return typeof custom === 'string' && /^#[0-9a-f]{6}$/i.test(custom) ? custom.toLowerCase() : color;
+    });
     return {
         style: styles.some(s => s.id === value.style) ? value.style : defaults.style,
         environment: Object.hasOwn(environments, value.environment) ? value.environment : defaults.environment,
-        palette: Object.hasOwn(palettes, value.palette) ? value.palette : defaults.palette,
+        palette,
         lighting: Object.hasOwn(lights, value.lighting) ? value.lighting : defaults.lighting,
         fog: typeof value.fog === 'boolean' ? value.fog : defaults.fog,
-        hero: typeof value.hero === 'boolean' ? value.hero : defaults.hero
+        hero: typeof value.hero === 'boolean' ? value.hero : defaults.hero,
+        colors,
+        saturation: normalizePercent(value.saturation, 0, 200),
+        contrast: normalizePercent(value.contrast, 50, 150),
+        brightness: normalizePercent(value.brightness, 50, 150)
     };
+}
+
+function normalizePercent(value, min, max) {
+    return typeof value === 'number' && Number.isFinite(value)
+        ? Math.min(max, Math.max(min, Math.round(value))) : 100;
 }
 
 export function styleName(id) {

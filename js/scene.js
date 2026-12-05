@@ -1,4 +1,4 @@
-import { normalize, palettes } from './data.js';
+import { normalize } from './data.js';
 import { mix, polygon, ellipse, line, rect, pixelRect, pixelDisc, roundedPolygon } from './scene-drawing.js';
 import { drawForest } from './scene-forest.js';
 import { drawDesert } from './scene-desert.js';
@@ -31,11 +31,17 @@ export function drawScene(canvas, options) {
     canvas.height = HEIGHT;
     const output = canvas.getContext('2d');
     output.imageSmoothingEnabled = settings.style !== 'pixel';
+    // Фильтр записывается в само изображение Canvas, включая освещение и туман.
+    // При 100% пропускаем фильтрацию, чтобы сохранить прежние пиксели без изменений.
+    if (settings.saturation !== 100 || settings.contrast !== 100 || settings.brightness !== 100) {
+        output.filter = `saturate(${settings.saturation}%) contrast(${settings.contrast}%) brightness(${settings.brightness}%)`;
+    }
     output.drawImage(layer, 0, 0, WIDTH, HEIGHT);
+    output.filter = 'none';
 }
 
 function createTheme(settings) {
-    const [light, middle, shade, dark, accent] = palettes[settings.palette].colors;
+    const [light, middle, shade, dark, accent] = settings.colors;
     const sky = {
         day: ['#77b7ce', '#f1edce'],
         sunset: ['#665c91', '#ffc690'],
