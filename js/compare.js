@@ -1,4 +1,4 @@
-import { styles, palettes, lights, defaults } from './data.js';
+import { styles, environments, palettes, lights, defaults } from './data.js';
 import { getProjects } from './storage.js';
 import { drawScene } from './scene.js';
 import { fillSelect } from './common.js';
@@ -14,18 +14,21 @@ function initCompare() {
     for (const [index, panel] of [...document.querySelectorAll('.compare-panel')].entries()) {
         const projectSelect = panel.querySelector('.project-select');
         const style = panel.querySelector('.style-select');
+        const environment = panel.querySelector('.environment-select');
         const palette = panel.querySelector('.palette-select');
         const lighting = panel.querySelector('.light-select');
         const fog = panel.querySelector('.fog');
         const hero = panel.querySelector('.hero-toggle');
         fillSelect(projectSelect, [['', 'Свои настройки'], ...projects.map(p => [p.id, p.name])]);
         fillSelect(style, styles.map(s => [s.id, s.name]));
+        fillSelect(environment, Object.entries(environments));
         fillSelect(palette, Object.entries(palettes).map(([id, p]) => [id, p.name]));
         fillSelect(lighting, Object.entries(lights));
 
         function render() {
             drawScene(panel.querySelector('canvas'), {
                 style: style.value,
+                environment: environment.value,
                 palette: palette.value,
                 lighting: lighting.value,
                 fog: fog.checked,
@@ -35,6 +38,7 @@ function initCompare() {
 
         function apply(s) {
             style.value = s.style;
+            environment.value = s.environment;
             palette.value = s.palette;
             lighting.value = s.lighting;
             fog.checked = s.fog;
@@ -52,7 +56,7 @@ function initCompare() {
                 apply(p.settings);
             }
         });
-        for (const input of [style, palette, lighting, fog, hero]) {
+        for (const input of [style, environment, palette, lighting, fog, hero]) {
             input.addEventListener('change', () => {
                 projectSelect.value = '';
                 render();

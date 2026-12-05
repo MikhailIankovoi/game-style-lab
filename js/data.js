@@ -36,6 +36,11 @@ export const styles = [
         examples: 'LIMBO, Badland'
     }
 ];
+export const environments = {
+    forest: 'Лес',
+    desert: 'Пустыня',
+    city: 'Город'
+};
 export const palettes = {
     forest: { name: 'Лесная', colors: ['#a9c995', '#749d83', '#466c62', '#2e5147', '#d9b980'] },
     fantasy: { name: 'Фэнтези', colors: ['#b9a4da', '#967fc3', '#665a9c', '#473b70', '#e7b1c7'] },
@@ -48,6 +53,7 @@ export const lights = {
 };
 export const defaults = {
     style: 'pixel',
+    environment: 'forest',
     palette: 'forest',
     lighting: 'day',
     fog: false,
@@ -60,6 +66,7 @@ export function normalize(value = {}) {
     }
     return {
         style: styles.some(s => s.id === value.style) ? value.style : defaults.style,
+        environment: Object.hasOwn(environments, value.environment) ? value.environment : defaults.environment,
         palette: Object.hasOwn(palettes, value.palette) ? value.palette : defaults.palette,
         lighting: Object.hasOwn(lights, value.lighting) ? value.lighting : defaults.lighting,
         fog: typeof value.fog === 'boolean' ? value.fog : defaults.fog,

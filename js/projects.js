@@ -1,4 +1,4 @@
-import { palettes, lights, styleName } from './data.js';
+import { environments, palettes, lights, styleName } from './data.js';
 import { getProjects, deleteProject } from './storage.js';
 import { drawScene } from './scene.js';
 import { createElement, createLink } from './common.js';
@@ -23,11 +23,15 @@ function initProjects() {
         for (const p of projects) {
             const card = createElement('article', 'style-card');
             const canvas = createElement('canvas');
-            canvas.setAttribute('aria-label', `Сцена проекта ${p.name}`);
+            canvas.setAttribute('aria-label', `${environments[p.settings.environment]} — сцена проекта ${p.name}`);
             canvas.setAttribute('role', 'img');
             drawScene(canvas, p.settings);
             const body = createElement('div', 'card-body');
-            body.append(createElement('span', 'tag', styleName(p.settings.style)), createElement('h3', '', p.name), createElement('p', '', `${palettes[p.settings.palette].name} · ${lights[p.settings.lighting]}`));
+            body.append(
+                createElement('span', 'tag', styleName(p.settings.style)),
+                createElement('h3', '', p.name),
+                createElement('p', '', `${environments[p.settings.environment]} · ${palettes[p.settings.palette].name} · ${lights[p.settings.lighting]}`)
+            );
             const actions = createElement('div', 'project-actions');
             actions.append(createLink('Открыть', `editor.html?project=${encodeURIComponent(p.id)}`), createLink('Сравнить', `compare.html?project=${encodeURIComponent(p.id)}`));
             const remove = createElement('button', 'button danger', 'Удалить');

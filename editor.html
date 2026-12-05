@@ -24,7 +24,7 @@
         <main class="container" id="main">
             <div class="page-head">
                 <h1>Конструктор сцены</h1>
-                <p class="lead">Выберите графику, цвета и освещение. Изменения сразу появятся на сцене.</p>
+                <p class="lead">Выберите окружение, графику, цвета и освещение. Изменения сразу появятся на сцене.</p>
             </div>
             <div class="editor-grid">
                 <section class="panel editor-preview">
@@ -37,11 +37,12 @@
                     </div>
                     <div class="preview-details">
                         <span class="chip" id="preview-style"></span>
+                        <span class="chip" id="preview-environment"></span>
                         <span class="chip" id="preview-palette"></span>
                         <span class="chip" id="preview-light"></span>
                     </div>
                     <div aria-label="Цвета выбранной палитры" class="swatches" id="swatches"></div>
-                    <p class="help">Расположение объектов не меняется: так легче заметить различия в графике.</p>
+                    <p class="help">Внутри одного окружения расположение объектов не меняется: так легче сравнивать стили.</p>
                 </section>
                 <section class="panel">
                     <div class="panel-title">
@@ -51,6 +52,10 @@
                         <div class="field">
                             <label for="style">Визуальный стиль</label>
                             <select id="style" name="style"></select>
+                        </div>
+                        <div class="field">
+                            <label for="environment">Окружение</label>
+                            <select id="environment" name="environment"></select>
                         </div>
                         <div class="field">
                             <label for="palette">Цветовая палитра</label>

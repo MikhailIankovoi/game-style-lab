@@ -1,4 +1,4 @@
-import { styles, palettes, lights, defaults, normalize, styleName } from './data.js';
+import { styles, environments, palettes, lights, defaults, normalize, styleName } from './data.js';
 import { getProjects, saveProject } from './storage.js';
 import { drawScene } from './scene.js';
 import { createElement, fillSelect } from './common.js';
@@ -18,17 +18,20 @@ function initEditor() {
     let activeId = project?.id;
     const canvas = document.querySelector('#editor-scene');
     const style = form.elements.style;
+    const environment = form.elements.environment;
     const palette = form.elements.palette;
     const lighting = form.elements.lighting;
     const fog = form.elements.fog;
     const hero = form.elements.hero;
     fillSelect(style, styles.map(s => [s.id, s.name]));
+    fillSelect(environment, Object.entries(environments));
     fillSelect(palette, Object.entries(palettes).map(([id, p]) => [id, p.name]));
     fillSelect(lighting, Object.entries(lights));
 
     function readSettings() {
         return normalize({
             style: style.value,
+            environment: environment.value,
             palette: palette.value,
             lighting: lighting.value,
             fog: fog.checked,
@@ -38,6 +41,7 @@ function initEditor() {
 
     function applySettings(s) {
         style.value = s.style;
+        environment.value = s.environment;
         palette.value = s.palette;
         lighting.value = s.lighting;
         fog.checked = s.fog;
@@ -49,6 +53,7 @@ function initEditor() {
         const s = readSettings();
         drawScene(canvas, s);
         document.querySelector('#preview-style').textContent = styleName(s.style);
+        document.querySelector('#preview-environment').textContent = environments[s.environment];
         document.querySelector('#preview-light').textContent = lights[s.lighting];
         document.querySelector('#preview-palette').textContent = palettes[s.palette].name;
         const swatches = document.querySelector('#swatches');
