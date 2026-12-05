@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>Каталог стилей — Game Style Lab</title>
+        <link href="css/style.css" rel="stylesheet"/>
+        <script src="js/catalog.js" type="module"></script>
+    </head>
+    <body class="page-styles">
+        <a class="skip" href="#main">К содержанию</a>
+        <header class="site-header">
+            <div class="container header-inner">
+                <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Game Style Lab</span></a>
+                <nav aria-label="Основная навигация" class="nav">
+                    <a href="index.html">Главная</a>
+                    <a aria-current="page" href="styles.html">Каталог</a>
+                    <a href="editor.html">Конструктор</a>
+                    <a href="compare.html">Сравнение</a>
+                    <a href="projects.html">Мои проекты</a>
+                </nav>
+            </div>
+        </header>
+        <main class="container" id="main">
+            <div class="page-head">
+                <h1>Визуальные стили</h1>
+                <p class="lead">Четыре способа нарисовать один и тот же игровой мир. Выберите стиль, чтобы открыть его в конструкторе.</p>
+            </div>
+            <div class="filters">
+                <div class="search-field">
+                    <label for="search">Поиск</label>
+                    <input id="search" placeholder="Например, пиксельная графика" type="search"/>
+                </div>
+                <div>
+                    <label for="category">Категория</label>
+                    <select id="category">
+                        <option value="all">Все категории</option>
+                        <option value="retro">Ретро</option>
+                        <option value="illustration">Иллюстрация</option>
+                        <option value="abstract">Абстракция</option>
+                        <option value="atmosphere">Атмосфера</option>
+                    </select>
+                </div>
+            </div>
+            <p aria-live="polite" class="help" id="result-count"></p>
+            <div class="results">
+                <div class="cards" id="style-cards"></div>
+                <div class="panel empty" hidden="" id="no-results">
+                    <h2>Ничего не найдено</h2>
+                    <p>Попробуйте другой запрос или категорию.</p>
+                </div>
+            </div>
+        </main>
+        <footer class="site-footer">
+            <div class="container footer-inner">
+                <span><strong>Game Style Lab</strong><br/>Курсовая работа по ПиРКЧИР, 2026</span>
+                <span>Янковой М. Р. · ИКБО-20-25<br/>РТУ МИРЭА</span>
+            </div>
+        </footer>
+    </body>
+</html>

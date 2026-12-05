@@ -1,0 +1,59 @@
+import { styles, palettes, lights, defaults } from './data.js';
+import { getProjects } from './storage.js';
+import { drawScene } from './scene.js';
+import { fillSelect } from './common.js';
+
+function initCompare() {
+    const projects = getProjects();
+    const params = new URLSearchParams(location.search);
+    for (const [index, panel] of [...document.querySelectorAll('.compare-panel')].entries()) {
+        const projectSelect = panel.querySelector('.project-select');
+        const style = panel.querySelector('.style-select');
+        const palette = panel.querySelector('.palette-select');
+        const lighting = panel.querySelector('.light-select');
+        const fog = panel.querySelector('.fog');
+        const hero = panel.querySelector('.hero-toggle');
+        fillSelect(projectSelect, [['', 'Свои настройки'], ...projects.map(p => [p.id, p.name])]);
+        fillSelect(style, styles.map(s => [s.id, s.name]));
+        fillSelect(palette, Object.entries(palettes).map(([id, p]) => [id, p.name]));
+        fillSelect(lighting, Object.entries(lights));
+
+        function render() {
+            drawScene(panel.querySelector('canvas'), {
+                style: style.value,
+                palette: palette.value,
+                lighting: lighting.value,
+                fog: fog.checked,
+                hero: hero.checked
+            });
+        }
+
+        function apply(s) {
+            style.value = s.style;
+            palette.value = s.palette;
+            lighting.value = s.lighting;
+            fog.checked = s.fog;
+            hero.checked = s.hero;
+            render();
+        }
+        const initial = index === 0 ? projects.find(p => p.id === params.get('project')) : undefined;
+        apply(initial?.settings || { ...defaults, style: index === 0 ? 'pixel' : 'cartoon' });
+        if (initial) {
+            projectSelect.value = initial.id;
+        }
+        projectSelect.addEventListener('change', () => {
+            const p = projects.find(p => p.id === projectSelect.value);
+            if (p) {
+                apply(p.settings);
+            }
+        });
+        for (const input of [style, palette, lighting, fog, hero]) {
+            input.addEventListener('change', () => {
+                projectSelect.value = '';
+                render();
+            });
+        }
+    }
+}
+
+initCompare();

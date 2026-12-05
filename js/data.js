@@ -1,0 +1,72 @@
+export const styles = [
+    {
+        id: 'pixel',
+        name: 'Pixel Art',
+        ru: 'Пиксельная графика',
+        category: 'Ретро',
+        group: 'retro',
+        description: 'Ступенчатые контуры, ограниченная детализация и выразительные цветовые пятна.',
+        examples: 'Celeste, Stardew Valley'
+    },
+    {
+        id: 'cartoon',
+        name: 'Cartoon',
+        ru: 'Мультяшная графика',
+        category: 'Иллюстрация',
+        group: 'illustration',
+        description: 'Округлые формы, насыщенные цвета, мягкое освещение и выразительные детали.',
+        examples: 'Cuphead, Rayman Legends'
+    },
+    {
+        id: 'minimal',
+        name: 'Minimalism',
+        ru: 'Минимализм',
+        category: 'Абстракция',
+        group: 'abstract',
+        description: 'Простая геометрия, чистые контуры и небольшой набор визуальных элементов.',
+        examples: 'Thomas Was Alone, Monument Valley'
+    },
+    {
+        id: 'silhouette',
+        name: 'Silhouette',
+        ru: 'Силуэтная графика',
+        category: 'Атмосфера',
+        group: 'atmosphere',
+        description: 'Контрастные тёмные силуэты на фоне светлой среды, акцент на форме и глубине.',
+        examples: 'LIMBO, Badland'
+    }
+];
+export const palettes = {
+    forest: { name: 'Лесная', colors: ['#a9c995', '#749d83', '#466c62', '#2e5147', '#d9b980'] },
+    fantasy: { name: 'Фэнтези', colors: ['#b9a4da', '#967fc3', '#665a9c', '#473b70', '#e7b1c7'] },
+    desert: { name: 'Песчаная', colors: ['#e3c18c', '#c59966', '#a06a50', '#724b40', '#f3d79f'] }
+};
+export const lights = {
+    day: 'День',
+    sunset: 'Закат',
+    night: 'Ночь'
+};
+export const defaults = {
+    style: 'pixel',
+    palette: 'forest',
+    lighting: 'day',
+    fog: false,
+    hero: true
+};
+
+export function normalize(value = {}) {
+    if (!value || typeof value !== 'object') {
+        value = {};
+    }
+    return {
+        style: styles.some(s => s.id === value.style) ? value.style : defaults.style,
+        palette: Object.hasOwn(palettes, value.palette) ? value.palette : defaults.palette,
+        lighting: Object.hasOwn(lights, value.lighting) ? value.lighting : defaults.lighting,
+        fog: typeof value.fog === 'boolean' ? value.fog : defaults.fog,
+        hero: typeof value.hero === 'boolean' ? value.hero : defaults.hero
+    };
+}
+
+export function styleName(id) {
+    return styles.find(s => s.id === id).name;
+}
