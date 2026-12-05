@@ -11,7 +11,9 @@ function initCatalog() {
         const searchText = query.value.trim().toLowerCase();
         const list = styles.filter(style => {
             const matchesCategory = category.value === 'all' || style.group === category.value;
-            const description = [style.name, style.ru, style.description, style.examples].join(' ').toLowerCase();
+            const description = [style.name, style.ru, style.category, style.description, style.genres,
+                style.advantages, style.limitations, style.recommendation,
+                ...style.examples.map(example => `${example.name} ${example.note}`)].join(' ').toLowerCase();
             return matchesCategory && description.includes(searchText);
         });
         populateCards(container, list, true);

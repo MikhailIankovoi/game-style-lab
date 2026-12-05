@@ -39,10 +39,32 @@ function buildStyleCard(style, full) {
         createElement('p', 'style-subtitle', style.ru)
     );
     if (full) {
-        body.append(
-            createElement('p', '', style.description),
-            createElement('p', 'help', `Примеры игр: ${style.examples}`)
-        );
+        const facts = createElement('dl', 'style-facts');
+        for (const [label, text] of [
+            ['Особенности', style.description],
+            ['Жанры', style.genres],
+            ['Преимущества', style.advantages],
+            ['Ограничения', style.limitations],
+            ['Примеры игр', null],
+            ['На практике', style.recommendation]
+        ]) {
+            const detail = createElement('dd');
+            if (text !== null) detail.textContent = text;
+            else {
+                const examples = createElement('ul', 'style-examples');
+                for (const example of style.examples) {
+                    const item = createElement('li');
+                    const link = createLink(example.name, example.url, 'example-link');
+                    link.target = '_blank';
+                    link.rel = 'noopener noreferrer';
+                    item.append(link, ` — ${example.note}.`);
+                    examples.append(item);
+                }
+                detail.append(examples);
+            }
+            facts.append(createElement('dt', '', label), detail);
+        }
+        body.append(facts);
     }
     const linkText = full ? 'Открыть в конструкторе' : 'Попробовать →';
     body.append(createLink(linkText, `editor.html?style=${style.id}`, 'text-link'));
