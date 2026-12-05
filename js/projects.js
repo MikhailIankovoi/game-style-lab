@@ -10,7 +10,13 @@ function initProjects() {
     const status = document.querySelector('#project-status');
 
     function render() {
-        const projects = getProjects();
+        let projects;
+        try {
+            projects = getProjects();
+        } catch (error) {
+            status.textContent = error.message;
+            return;
+        }
         count.textContent = `Сохранено проектов: ${projects.length}`;
         empty.hidden = projects.length !== 0;
         container.replaceChildren();
@@ -34,8 +40,8 @@ function initProjects() {
                     deleteProject(p.id);
                     render();
                     status.textContent = 'Проект удалён.';
-                } catch {
-                    status.textContent = 'Не удалось удалить проект.';
+                } catch (error) {
+                    status.textContent = error.message;
                 }
             });
             actions.append(remove);

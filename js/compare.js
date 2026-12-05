@@ -4,7 +4,12 @@ import { drawScene } from './scene.js';
 import { fillSelect } from './common.js';
 
 function initCompare() {
-    const projects = getProjects();
+    let projects = [];
+    try {
+        projects = getProjects();
+    } catch (error) {
+        alert(error.message);
+    }
     const params = new URLSearchParams(location.search);
     for (const [index, panel] of [...document.querySelectorAll('.compare-panel')].entries()) {
         const projectSelect = panel.querySelector('.project-select');

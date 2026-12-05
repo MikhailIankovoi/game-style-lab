@@ -5,11 +5,17 @@ import { createElement, fillSelect } from './common.js';
 
 function initEditor() {
     const params = new URLSearchParams(location.search);
-    const project = getProjects().find(p => p.id === params.get('project'));
-    let activeId = project?.id;
     const form = document.querySelector('#editor-form');
     const name = document.querySelector('#project-name');
     const status = document.querySelector('#status');
+    let project;
+    let storageError = '';
+    try {
+        project = getProjects().find(p => p.id === params.get('project'));
+    } catch (error) {
+        storageError = error.message;
+    }
+    let activeId = project?.id;
     const canvas = document.querySelector('#editor-scene');
     const style = form.elements.style;
     const palette = form.elements.palette;
@@ -55,9 +61,21 @@ function initEditor() {
     }
     name.value = project?.name || '';
     applySettings(project?.settings || normalize({ style: params.get('style') }));
-    if (params.has('project') && !project) {
+    if (storageError) {
+        status.textContent = storageError;
+    } else if (params.has('project') && !project) {
         status.textContent = 'Проект не найден. Открыта новая сцена.';
     }
+    function currentState() {
+        return JSON.stringify({ name: name.value, settings: readSettings() });
+    }
+    let savedState = currentState();
+    window.addEventListener('beforeunload', event => {
+        if (currentState() !== savedState) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    });
     form.addEventListener('change', () => {
         render();
         status.textContent = '';
@@ -76,11 +94,16 @@ function initEditor() {
         try {
             const saved = saveProject(name.value, readSettings(), asCopy ? undefined : activeId);
             activeId = saved.id;
+            const url = new URL(location.href);
+            url.searchParams.set('project', activeId);
+            url.searchParams.delete('style');
+            history.replaceState(null, '', url);
+            savedState = currentState();
             status.textContent = asCopy
                 ? `Копия «${saved.name}» сохранена.`
                 : `Проект «${saved.name}» сохранён.`;
-        } catch {
-            status.textContent = 'Не удалось сохранить проект. Проверьте доступ к хранилищу браузера.';
+        } catch (error) {
+            status.textContent = error.message;
         }
     }
 
