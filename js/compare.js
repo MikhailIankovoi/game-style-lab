@@ -3,6 +3,7 @@ import { getProjects } from './storage.js';
 import { drawScene } from './scene.js';
 import { fillSelect } from './common.js';
 import { initColorControls } from './color-controls.js';
+import { downloadScene, bindExportButton } from './export.js';
 
 function initCompare() {
     let projects = [];
@@ -20,6 +21,12 @@ function initCompare() {
         const lighting = panel.querySelector('.light-select');
         const fog = panel.querySelector('.fog');
         const hero = panel.querySelector('.hero-toggle');
+        const exportStatus = panel.querySelector('.export-status');
+        bindExportButton(panel.querySelector('.download-scene'), exportStatus, () => {
+            const selected = projects.find(p => p.id === projectSelect.value);
+            const name = `${selected?.name || 'game-style-lab'}-${index === 0 ? 'a' : 'b'}`;
+            return downloadScene(panel.querySelector('canvas'), name);
+        }, 'Скачивание PNG начато.');
         fillSelect(projectSelect, [['', 'Свои настройки'], ...projects.map(p => [p.id, p.name])]);
         fillSelect(style, styles.map(s => [s.id, s.name]));
         fillSelect(environment, Object.entries(environments));
@@ -28,6 +35,7 @@ function initCompare() {
         const colorControls = initColorControls(panel.querySelector('.scene-color-controls'), palette, `compare-${index}`, settingsChanged);
 
         function render() {
+            exportStatus.textContent = '';
             drawScene(panel.querySelector('canvas'), {
                 style: style.value,
                 environment: environment.value,

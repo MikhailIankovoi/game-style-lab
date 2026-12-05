@@ -41,6 +41,9 @@ export const environments = {
     desert: 'Пустыня',
     city: 'Город'
 };
+export const paletteColorNames = ['Дальний план и блики', 'Холмы и светлые детали', 'Тени и фасады',
+    'Тёмные объекты и контуры', 'Песок и акценты'];
+
 export const palettes = {
     forest: { name: 'Лесная', colors: ['#a9c995', '#749d83', '#466c62', '#2e5147', '#d9b980'] },
     fantasy: { name: 'Фэнтези', colors: ['#b9a4da', '#967fc3', '#665a9c', '#473b70', '#e7b1c7'] },

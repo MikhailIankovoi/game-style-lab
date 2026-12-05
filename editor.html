@@ -43,6 +43,16 @@
                     </div>
                     <div aria-label="Цвета выбранной палитры" class="swatches" id="swatches"></div>
                     <p class="help">Внутри одного окружения расположение объектов не меняется: так легче сравнивать стили.</p>
+                    <section class="export-panel" aria-label="Экспорт результатов">
+                        <h3>Экспорт результатов</h3>
+                        <div class="export-actions">
+                            <button class="button" id="download-scene" type="button">Скачать сцену (PNG)</button>
+                            <button class="button" id="download-palette" type="button">Скачать палитру (TXT)</button>
+                            <button class="button" id="copy-hex" type="button">Копировать HEX-коды</button>
+                        </div>
+                        <p class="help">PNG — 960 × 540. Цвета палитры экспортируются до общей цветокоррекции изображения. Сохранять проект не обязательно.</p>
+                        <p class="status export-status" id="export-status" role="status"></p>
+                    </section>
                 </section>
                 <section class="panel">
                     <div class="panel-title">

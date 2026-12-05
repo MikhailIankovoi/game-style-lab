@@ -640,6 +640,44 @@ input[type="checkbox"] {
     border: 1px solid #ffffff35;
 }
 
+.export-panel {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+.export-panel h3 {
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.export-panel .help {
+    margin-top: 8px;
+}
+
+.export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.export-actions .button {
+    flex: 1 1 180px;
+    white-space: normal;
+}
+
+.export-status {
+    margin-bottom: 0;
+}
+
+.editor-preview .export-panel {
+    border-color: #789184;
+}
+
+.editor-preview .export-status {
+    color: #e4ebdf;
+}
+
 .rule {
     border: 0;
     border-top: 1px solid var(--line);

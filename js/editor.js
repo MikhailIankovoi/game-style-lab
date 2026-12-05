@@ -3,6 +3,7 @@ import { getProjects, saveProject } from './storage.js';
 import { drawScene } from './scene.js';
 import { createElement, fillSelect } from './common.js';
 import { initColorControls } from './color-controls.js';
+import { downloadScene, downloadPalette, copyHexCodes, bindExportButton } from './export.js';
 
 function initEditor() {
     const params = new URLSearchParams(location.search);
@@ -18,6 +19,13 @@ function initEditor() {
     }
     let activeId = project?.id;
     const canvas = document.querySelector('#editor-scene');
+    const exportStatus = document.querySelector('#export-status');
+    bindExportButton(document.querySelector('#download-scene'), exportStatus,
+        () => downloadScene(canvas, name.value), 'Скачивание PNG начато.');
+    bindExportButton(document.querySelector('#download-palette'), exportStatus,
+        () => downloadPalette(readSettings().colors, name.value), 'Скачивание палитры TXT начато.');
+    bindExportButton(document.querySelector('#copy-hex'), exportStatus,
+        () => copyHexCodes(readSettings().colors), 'HEX-коды пяти цветов скопированы.');
     const style = form.elements.style;
     const environment = form.elements.environment;
     const palette = form.elements.palette;
@@ -54,6 +62,7 @@ function initEditor() {
     }
 
     function render() {
+        exportStatus.textContent = '';
         const s = readSettings();
         drawScene(canvas, s);
         document.querySelector('#preview-style').textContent = styleName(s.style);

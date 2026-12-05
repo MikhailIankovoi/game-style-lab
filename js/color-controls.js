@@ -1,4 +1,4 @@
-import { defaults, normalize, palettes } from './data.js';
+import { defaults, normalize, palettes, paletteColorNames } from './data.js';
 import { createElement } from './common.js';
 
 // Одинаковые элементы управления для конструктора и каждой панели сравнения.
@@ -21,9 +21,7 @@ export function initColorControls(container, paletteSelect, prefix, onChange) {
 
     const paletteBody = addSection('Индивидуальная палитра');
     paletteBody.append(createElement('p', 'help', 'Цвета используются в нескольких объектах. Небо зависит от освещения.'));
-    const colorNames = ['Дальний план и блики', 'Холмы и светлые детали', 'Тени и фасады',
-        'Тёмные объекты и контуры', 'Песок и акценты'];
-    const colors = colorNames.map((name, index) => {
+    const colors = paletteColorNames.map((name, index) => {
         const row = createElement('div', 'color-row');
         const input = createElement('input');
         input.type = 'color';
