@@ -7,41 +7,37 @@
         <link href="css/style.css" rel="stylesheet"/>
         <script src="js/projects.js" type="module"></script>
     </head>
-    <body class="page-projects">
+    <body>
         <a class="skip" href="#main">К содержанию</a>
         <header class="site-header">
-            <div class="container header-inner">
-                <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Game Style Lab</span></a>
-                <nav aria-label="Основная навигация" class="nav">
-                    <a href="index.html">Главная</a>
-                    <a href="styles.html">Каталог</a>
-                    <a href="editor.html">Конструктор</a>
-                    <a href="compare.html">Сравнение</a>
-                    <a aria-current="page" href="projects.html">Мои проекты</a>
-                </nav>
-            </div>
+            <a class="brand" href="index.html"><span>Game Style Lab</span></a>
+            <nav aria-label="Основная навигация" class="nav">
+                <a href="index.html">Главная</a>
+                <a href="styles.html">Каталог стилей</a>
+                <a href="editor.html">Конструктор</a>
+                <a href="compare.html">Сравнение</a>
+                <a aria-current="page" href="projects.html">Мои проекты</a>
+            </nav>
         </header>
-        <main class="container" id="main">
+        <main id="main">
             <div class="page-head">
                 <h1>Мои проекты</h1>
-                <p class="lead">Здесь находятся сцены, сохранённые в этом браузере. Их можно открыть в конструкторе или сравнить между собой.</p>
+                <p class="lead">Сцены, сохранённые в этом браузере. Откройте запись для редактирования или сравнения.</p>
             </div>
             <div class="project-toolbar">
                 <p aria-live="polite" class="help" id="project-count"></p>
-                <a class="button primary" href="editor.html">+ Создать проект</a>
+                <a class="button primary" href="editor.html">Создать проект</a>
             </div>
-            <div class="results">
-                <div class="cards projects-grid" id="projects"></div>
-                <section class="panel empty" hidden="" id="empty">
-                    <h2>Пока нет проектов</h2>
-                    <p>Создайте первую конфигурацию в конструкторе и сохраните её.</p>
-                    <a class="button primary" href="editor.html">Открыть конструктор</a>
-                </section>
-            </div>
+            <div class="cards projects-grid" id="projects"></div>
+            <section class="panel empty" hidden="" id="empty">
+                <h2>Пока нет проектов</h2>
+                <p>Создайте первую конфигурацию в конструкторе и сохраните её.</p>
+                <a class="button primary" href="editor.html">Открыть конструктор</a>
+            </section>
             <p class="status" id="project-status" role="status"></p>
         </main>
         <footer class="site-footer">
-            <div class="container footer-inner">
+            <div class="footer-inner">
                 <span><strong>Game Style Lab</strong><br/>Курсовая работа по ПиРКЧИР, 2026</span>
                 <span>Разработчик: Янковой Михаил Романович.<br/>Группа: ИКБО-20-25.<br/>Университет: РТУ МИРЭА.</span>
                 <address class="footer-contacts">

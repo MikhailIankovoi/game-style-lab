@@ -1,8 +1,8 @@
-import { defaults, normalize, palettes, paletteColorNames } from './data.js';
-import { createElement } from './common.js';
+import { defaults, normalize, palettes, paletteColorNames, styles, environments, lights } from './data.js';
+import { createElement, fillSelect } from './common.js';
 
 // Одинаковые элементы управления для конструктора и каждой панели сравнения.
-export function initColorControls(container, paletteSelect, prefix, onChange) {
+function initColorControls(container, paletteSelect, prefix, onChange) {
     function addSection(title) {
         const details = createElement('details', 'color-section');
         details.append(createElement('summary', '', title));
@@ -100,6 +100,41 @@ export function initColorControls(container, paletteSelect, prefix, onChange) {
             const normalized = normalize(settings);
             applyColors(normalized.colors);
             applyAdjustments(normalized);
+        }
+    };
+}
+
+// Поля конструктора и каждой сцены сравнения имеют одинаковые имена.
+export function initSceneControls(container, prefix, onChange) {
+    const fields = {};
+    for (const name of ['style', 'environment', 'palette', 'lighting', 'fog', 'hero']) {
+        fields[name] = container.querySelector('[name="' + name + '"]');
+    }
+    fillSelect(fields.style, styles.map(style => [style.id, style.name]));
+    fillSelect(fields.environment, Object.entries(environments));
+    fillSelect(fields.palette, Object.entries(palettes).map(([id, palette]) => [id, palette.name]));
+    fillSelect(fields.lighting, Object.entries(lights));
+    const colors = initColorControls(container.querySelector('.scene-color-controls'), fields.palette, prefix, onChange);
+    for (const name of ['style', 'environment', 'lighting', 'fog', 'hero']) {
+        fields[name].addEventListener('change', onChange);
+    }
+    return {
+        read() {
+            const settings = colors.read();
+            for (const name in fields) {
+                const input = fields[name];
+                settings[name] = input.type === 'checkbox' ? input.checked : input.value;
+            }
+            return normalize(settings);
+        },
+        apply(settings) {
+            settings = normalize(settings);
+            for (const name in fields) {
+                const input = fields[name];
+                if (input.type === 'checkbox') input.checked = settings[name];
+                else input.value = settings[name];
+            }
+            colors.apply(settings);
         }
     };
 }

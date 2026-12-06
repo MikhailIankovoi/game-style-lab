@@ -20,7 +20,7 @@ export function drawDesert(ctx, settings, theme) {
             continue;
         }
         const points = [[x - 20 * size, 400], [x - 12 * size, 383], [x + 8 * size, 380], [x + 23 * size, 400]];
-        drawShape(ctx, settings.style, points, silhouette ? theme.ink : rock, theme.dark, 6);
+        drawShape(ctx, settings.style, points, rock, theme.dark, 6);
         if (settings.style === 'pixel') pixelRect(ctx, x - 6, 386, 12 * size, 3, sand);
         else if (settings.style === 'cartoon') line(ctx, [[x - 7, 387], [x + 6, 385]], sand, 3);
     }
@@ -45,7 +45,7 @@ function drawMesa(ctx, settings, theme, x, base, width, height, color) {
         [x + width * .36, top + 13], [x + width * .38, top], [x + width * .76, top],
         [x + width * .8, top + height * .56], [x + width, base]];
     drawShape(ctx, settings.style, points, color, mix(color, theme.dark, .35), 13);
-    if (settings.style === 'minimal' || settings.style === 'silhouette') return;
+    if (settings.style === 'minimal') return;
     ctx.save();
     ctx.clip();
     // Вертикальная грань и слои выветривания.
@@ -87,9 +87,9 @@ function drawDunes(ctx, settings, theme, sand) {
         [[0, 345], [220, 365], [415, 302], [610, 362], [790, 310], [960, 354]]
     ];
     ridges.forEach((ridge, index) => {
-        const color = silhouette ? (index ? theme.forest : theme.hill) : mix(sand, theme.shade, index ? .3 : .12);
+        const color = mix(sand, theme.shade, index ? .3 : .12);
         drawShape(ctx, settings.style, [...ridge, [960, 440], [0, 440]], color, null, 120);
-        if (settings.style === 'minimal' || silhouette) return;
+        if (settings.style === 'minimal') return;
         const [x, y] = ridge[2];
         drawShape(ctx, settings.style, [[x, y], [x + 175, y + 55], [x + 84, y + 32], [x - 80, y + 28]], mix(color, sand, .45), null, 40);
     });
@@ -110,7 +110,7 @@ function drawSand(ctx, settings, theme, sand) {
         }
         return;
     }
-    if (settings.style === 'minimal' || silhouette) return;
+    if (settings.style === 'minimal') return;
     ctx.save();
     ctx.clip();
     for (let row = 0; row < 6; row++) {
@@ -175,9 +175,8 @@ function drawCactus(ctx, settings, theme, x, y, size) {
         [-29, -66], [-10, -66], [-10, -139], [0, -147], [11, -139], [11, -87],
         [29, -87], [29, -115], [43, -115], [43, -77], [34, -69], [11, -69], [11, 0]];
     const world = points.map(([dx, dy]) => [x + dx * size, y + dy * size]);
-    const color = settings.style === 'silhouette' ? theme.ink : theme.dark;
-    drawShape(ctx, settings.style, world, color, theme.ink, 9 * size);
-    if (settings.style === 'minimal' || settings.style === 'silhouette') return;
+    drawShape(ctx, settings.style, world, theme.dark, theme.ink, 9 * size);
+    if (settings.style === 'minimal') return;
     if (settings.style === 'pixel') {
         pixelRect(ctx, x - 6 * size, y - 133 * size, 3, 129 * size, theme.middle);
         pixelRect(ctx, x - 38 * size, y - 91 * size, 3, 30 * size, theme.shade);

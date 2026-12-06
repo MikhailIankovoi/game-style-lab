@@ -7,29 +7,27 @@
         <link href="css/style.css" rel="stylesheet"/>
         <script src="js/compare.js" type="module"></script>
     </head>
-    <body class="page-compare">
+    <body>
         <a class="skip" href="#main">К содержанию</a>
         <header class="site-header">
-            <div class="container header-inner">
-                <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Game Style Lab</span></a>
-                <nav aria-label="Основная навигация" class="nav">
-                    <a href="index.html">Главная</a>
-                    <a href="styles.html">Каталог</a>
-                    <a href="editor.html">Конструктор</a>
-                    <a aria-current="page" href="compare.html">Сравнение</a>
-                    <a href="projects.html">Мои проекты</a>
-                </nav>
-            </div>
+            <a class="brand" href="index.html"><span>Game Style Lab</span></a>
+            <nav aria-label="Основная навигация" class="nav">
+                <a href="index.html">Главная</a>
+                <a href="styles.html">Каталог стилей</a>
+                <a href="editor.html">Конструктор</a>
+                <a aria-current="page" href="compare.html">Сравнение</a>
+                <a href="projects.html">Мои проекты</a>
+            </nav>
         </header>
-        <main class="container" id="main">
+        <main id="main">
             <div class="page-head">
                 <h1>Сравнение вариантов</h1>
-                <p class="lead">Сопоставьте два оформления одной сцены. Можно менять настройки отдельно для каждого варианта.</p>
+                <p class="lead">Две независимые сцены для проверки формы, цвета и освещения.</p>
             </div>
             <div class="compare-grid">
                 <section class="panel compare-panel">
                     <div class="panel-title">
-                        <h2><span class="variant-letter">A</span> Первый вариант</h2>
+                        <h2>Сцена A</h2>
                     </div>
                     <div class="canvas-wrap">
                         <canvas aria-label="Игровая сцена a" role="img"></canvas>
@@ -45,28 +43,28 @@
                         </div>
                         <div class="field">
                             <label for="style-a">Стиль</label>
-                            <select class="style-select" id="style-a"></select>
+                            <select class="style-select" name="style" id="style-a"></select>
                         </div>
                         <div class="field">
                             <label for="environment-a">Окружение</label>
-                            <select class="environment-select" id="environment-a"></select>
+                            <select class="environment-select" name="environment" id="environment-a"></select>
                         </div>
                         <div class="field">
                             <label for="palette-a">Палитра</label>
-                            <select class="palette-select" id="palette-a"></select>
+                            <select class="palette-select" name="palette" id="palette-a"></select>
                         </div>
                         <div class="field">
                             <label for="light-a">Освещение</label>
-                            <select class="light-select" id="light-a"></select>
+                            <select class="light-select" name="lighting" id="light-a"></select>
                         </div>
                         <div class="scene-color-controls wide"></div>
-                        <label class="check"><input class="fog" type="checkbox"/> Туман</label>
-                        <label class="check"><input class="hero-toggle" type="checkbox"/> Персонаж</label>
+                        <label class="check"><input class="fog" name="fog" type="checkbox"/> Туман</label>
+                        <label class="check"><input class="hero-toggle" name="hero" type="checkbox"/> Персонаж</label>
                     </div>
                 </section>
                 <section class="panel compare-panel">
                     <div class="panel-title">
-                        <h2><span class="variant-letter">B</span> Второй вариант</h2>
+                        <h2>Сцена B</h2>
                     </div>
                     <div class="canvas-wrap">
                         <canvas aria-label="Игровая сцена b" role="img"></canvas>
@@ -82,29 +80,29 @@
                         </div>
                         <div class="field">
                             <label for="style-b">Стиль</label>
-                            <select class="style-select" id="style-b"></select>
+                            <select class="style-select" name="style" id="style-b"></select>
                         </div>
                         <div class="field">
                             <label for="environment-b">Окружение</label>
-                            <select class="environment-select" id="environment-b"></select>
+                            <select class="environment-select" name="environment" id="environment-b"></select>
                         </div>
                         <div class="field">
                             <label for="palette-b">Палитра</label>
-                            <select class="palette-select" id="palette-b"></select>
+                            <select class="palette-select" name="palette" id="palette-b"></select>
                         </div>
                         <div class="field">
                             <label for="light-b">Освещение</label>
-                            <select class="light-select" id="light-b"></select>
+                            <select class="light-select" name="lighting" id="light-b"></select>
                         </div>
                         <div class="scene-color-controls wide"></div>
-                        <label class="check"><input class="fog" type="checkbox"/> Туман</label>
-                        <label class="check"><input class="hero-toggle" type="checkbox"/> Персонаж</label>
+                        <label class="check"><input class="fog" name="fog" type="checkbox"/> Туман</label>
+                        <label class="check"><input class="hero-toggle" name="hero" type="checkbox"/> Персонаж</label>
                     </div>
                 </section>
             </div>
         </main>
         <footer class="site-footer">
-            <div class="container footer-inner">
+            <div class="footer-inner">
                 <span><strong>Game Style Lab</strong><br/>Курсовая работа по ПиРКЧИР, 2026</span>
                 <span>Разработчик: Янковой Михаил Романович.<br/>Группа: ИКБО-20-25.<br/>Университет: РТУ МИРЭА.</span>
                 <address class="footer-contacts">

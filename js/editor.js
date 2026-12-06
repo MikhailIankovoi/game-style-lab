@@ -1,8 +1,8 @@
-import { styles, environments, palettes, lights, defaults, normalize, styleName } from './data.js';
+import { environments, palettes, lights, defaults, normalize, styleName } from './data.js';
 import { getProjects, saveProject } from './storage.js';
 import { drawScene } from './scene.js';
-import { createElement, fillSelect } from './common.js';
-import { initColorControls } from './color-controls.js';
+import { createElement } from './common.js';
+import { initSceneControls } from './color-controls.js';
 import { downloadScene, downloadPalette, copyHexCodes, bindExportButton } from './export.js';
 
 function initEditor() {
@@ -26,38 +26,11 @@ function initEditor() {
         () => downloadPalette(readSettings().colors, name.value), 'Скачивание палитры TXT начато.');
     bindExportButton(document.querySelector('#copy-hex'), exportStatus,
         () => copyHexCodes(readSettings().colors), 'HEX-коды пяти цветов скопированы.');
-    const style = form.elements.style;
-    const environment = form.elements.environment;
-    const palette = form.elements.palette;
-    const lighting = form.elements.lighting;
-    const fog = form.elements.fog;
-    const hero = form.elements.hero;
-    fillSelect(style, styles.map(s => [s.id, s.name]));
-    fillSelect(environment, Object.entries(environments));
-    fillSelect(palette, Object.entries(palettes).map(([id, p]) => [id, p.name]));
-    fillSelect(lighting, Object.entries(lights));
-    const colorControls = initColorControls(form.querySelector('.scene-color-controls'), palette, 'editor', settingsChanged);
+    const controls = initSceneControls(form, 'editor', settingsChanged);
+    const readSettings = controls.read;
 
-    function readSettings() {
-        return normalize({
-            style: style.value,
-            environment: environment.value,
-            palette: palette.value,
-            lighting: lighting.value,
-            fog: fog.checked,
-            hero: hero.checked,
-            ...colorControls.read()
-        });
-    }
-
-    function applySettings(s) {
-        style.value = s.style;
-        environment.value = s.environment;
-        palette.value = s.palette;
-        lighting.value = s.lighting;
-        fog.checked = s.fog;
-        hero.checked = s.hero;
-        colorControls.apply(s);
+    function applySettings(settings) {
+        controls.apply(settings);
         render();
     }
 
@@ -77,7 +50,12 @@ function initEditor() {
             return span;
         }));
     }
+    function updateTitle() {
+        document.querySelector('#scene-title').textContent = name.value.trim() || 'Новая сцена';
+    }
+    name.addEventListener('input', updateTitle);
     name.value = project?.name || '';
+    updateTitle();
     applySettings(project?.settings || normalize({ style: params.get('style') }));
     if (storageError) {
         status.textContent = storageError;
@@ -97,9 +75,6 @@ function initEditor() {
     function settingsChanged() {
         render();
         status.textContent = '';
-    }
-    for (const input of [style, environment, lighting, fog, hero]) {
-        input.addEventListener('change', settingsChanged);
     }
     document.querySelector('#reset').addEventListener('click', () => {
         applySettings(defaults);

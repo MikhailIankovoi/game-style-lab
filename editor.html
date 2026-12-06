@@ -7,42 +7,53 @@
         <link href="css/style.css" rel="stylesheet"/>
         <script src="js/editor.js" type="module"></script>
     </head>
-    <body class="page-editor">
+    <body>
         <a class="skip" href="#main">К содержанию</a>
         <header class="site-header">
-            <div class="container header-inner">
-                <a class="brand" href="index.html"><span aria-hidden="true" class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Game Style Lab</span></a>
-                <nav aria-label="Основная навигация" class="nav">
-                    <a href="index.html">Главная</a>
-                    <a href="styles.html">Каталог</a>
-                    <a aria-current="page" href="editor.html">Конструктор</a>
-                    <a href="compare.html">Сравнение</a>
-                    <a href="projects.html">Мои проекты</a>
-                </nav>
-            </div>
+            <a class="brand" href="index.html"><span>Game Style Lab</span></a>
+            <nav aria-label="Основная навигация" class="nav">
+                <a href="index.html">Главная</a>
+                <a href="styles.html">Каталог стилей</a>
+                <a aria-current="page" href="editor.html">Конструктор</a>
+                <a href="compare.html">Сравнение</a>
+                <a href="projects.html">Мои проекты</a>
+            </nav>
         </header>
-        <main class="container" id="main">
+        <main id="main">
             <div class="page-head">
                 <h1>Конструктор сцены</h1>
-                <p class="lead">Выберите окружение, графику, цвета и освещение. Изменения сразу появятся на сцене.</p>
+                <p class="lead">Настройте параметры текущего кадра. Сохранение и экспорт находятся под изображением.</p>
             </div>
             <div class="editor-grid">
-                <section class="panel editor-preview">
+                <section class="panel">
                     <div class="panel-title">
-                        <h2>Предварительный просмотр</h2>
+                        <h2 id="scene-title">Новая сцена</h2>
                         <span class="help">960 × 540</span>
+                    </div>
+                    <div class="preview-details">
+                        <span id="preview-style"></span>
+                        <span id="preview-environment"></span>
+                        <span id="preview-palette"></span>
+                        <span id="preview-light"></span>
                     </div>
                     <div class="canvas-wrap">
                         <canvas aria-label="Предварительный просмотр игровой сцены" id="editor-scene" role="img"></canvas>
                     </div>
-                    <div class="preview-details">
-                        <span class="chip" id="preview-style"></span>
-                        <span class="chip" id="preview-environment"></span>
-                        <span class="chip" id="preview-palette"></span>
-                        <span class="chip" id="preview-light"></span>
-                    </div>
                     <div aria-label="Цвета выбранной палитры" class="swatches" id="swatches"></div>
                     <p class="help">Внутри одного окружения расположение объектов не меняется: так легче сравнивать стили.</p>
+                    <section class="project-save">
+                        <h3>Сохранение проекта</h3>
+                        <div class="field">
+                            <label for="project-name">Название проекта</label>
+                            <input form="editor-form" id="project-name" maxlength="60" placeholder="Например, Лес на закате" required="" type="text"/>
+                        </div>
+                        <div class="form-actions">
+                            <button class="button primary" form="editor-form" type="submit">Сохранить</button>
+                            <button class="button" id="save-copy" type="button">Как копию</button>
+                        </div>
+                        <p class="status" id="status" role="status"></p>
+                        <a class="text-link" href="projects.html">Перейти к моим проектам →</a>
+                    </section>
                     <section class="export-panel" aria-label="Экспорт результатов">
                         <h3>Экспорт результатов</h3>
                         <div class="export-actions">
@@ -56,7 +67,7 @@
                 </section>
                 <section class="panel">
                     <div class="panel-title">
-                        <h2>Оформление сцены</h2>
+                        <h2>Параметры сцены</h2>
                     </div>
                     <form id="editor-form">
                         <div class="field">
@@ -76,28 +87,16 @@
                             <select id="lighting" name="lighting"></select>
                         </div>
                         <div class="scene-color-controls"></div>
-                        <p class="field-label effect-label">Дополнительные элементы</p>
+                        <p>Дополнительные элементы</p>
                         <label class="check"><input name="fog" type="checkbox"/> Туман</label>
                         <label class="check"><input checked="" name="hero" type="checkbox"/> Персонаж</label>
                         <button class="button" id="reset" type="button">Сбросить настройки</button>
-                        <hr class="rule"/>
-                        <h3 class="save-heading">Сохранение проекта</h3>
-                        <div class="field">
-                            <label for="project-name">Название проекта</label>
-                            <input id="project-name" maxlength="60" placeholder="Например, Лес на закате" required="" type="text"/>
-                        </div>
-                        <div class="form-actions">
-                            <button class="button primary" type="submit">Сохранить</button>
-                            <button class="button" id="save-copy" type="button">Как копию</button>
-                        </div>
-                        <p class="status" id="status" role="status"></p>
-                        <a class="text-link" href="projects.html">Перейти к моим проектам →</a>
                     </form>
                 </section>
             </div>
         </main>
         <footer class="site-footer">
-            <div class="container footer-inner">
+            <div class="footer-inner">
                 <span><strong>Game Style Lab</strong><br/>Курсовая работа по ПиРКЧИР, 2026</span>
                 <span>Разработчик: Янковой Михаил Романович.<br/>Группа: ИКБО-20-25.<br/>Университет: РТУ МИРЭА.</span>
                 <address class="footer-contacts">

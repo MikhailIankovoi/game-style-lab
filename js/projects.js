@@ -32,6 +32,12 @@ function initProjects() {
                 createElement('h3', '', p.name),
                 createElement('p', '', `${environments[p.settings.environment]} · ${palettes[p.settings.palette].name} · ${lights[p.settings.lighting]}`)
             );
+            const date = new Date(p.updated);
+            if (!Number.isNaN(date.getTime())) {
+                const updated = createElement('time', 'project-date', 'Изменён: ' + date.toLocaleDateString('ru-RU'));
+                updated.dateTime = date.toISOString();
+                body.append(updated);
+            }
             const actions = createElement('div', 'project-actions');
             actions.append(createLink('Открыть', `editor.html?project=${encodeURIComponent(p.id)}`), createLink('Сравнить', `compare.html?project=${encodeURIComponent(p.id)}`));
             const remove = createElement('button', 'button danger', 'Удалить');

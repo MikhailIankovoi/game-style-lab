@@ -38,6 +38,7 @@ function buildStyleCard(style, full) {
         createElement('h3', '', style.name),
         createElement('p', 'style-subtitle', style.ru)
     );
+    if (!full) body.append(createElement('p', 'sample-description', style.description));
     if (full) {
         const facts = createElement('dl', 'style-facts');
         for (const [label, text] of [

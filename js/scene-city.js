@@ -24,7 +24,7 @@ function drawSkyline(ctx, settings, theme) {
                 [x + width * .22, base - height - 18], [x + width * .7, base - height - 18],
                 [x + width * .7, base - height], [x + width, base - height], [x + width, base]];
             drawShape(ctx, settings.style, points, color, null, 6);
-            if (settings.style === 'minimal' || settings.style === 'silhouette') continue;
+            if (settings.style === 'minimal') continue;
             const lit = settings.lighting === 'day' ? mix(color, theme.shade, .3) : mix(theme.accent, '#fff1bb', .4);
             for (let row = 0; row < 3; row++) {
                 for (let column = 0; column < 2; column++) {
@@ -46,36 +46,30 @@ function drawBuilding(ctx, settings, theme, x, base, width, height) {
         return;
     }
     const top = base - height;
-    const silhouette = settings.style === 'silhouette';
     const minimal = settings.style === 'minimal';
-    const body = silhouette ? theme.ink : theme.shade;
+    const body = theme.shade;
     const face = [[x, base], [x, top], [x + width, top], [x + width, base]];
     drawShape(ctx, settings.style, face, body, theme.dark, 9);
-    if (!silhouette) {
-        drawShape(ctx, settings.style, [[x + width * .78, top], [x + width, top], [x + width, base], [x + width * .78, base]], theme.dark, null, 3);
-    }
+    drawShape(ctx, settings.style, [[x + width * .78, top], [x + width, top], [x + width, base], [x + width * .78, base]], theme.dark, null, 3);
     const roof = [[x - 6, top + 9], [x - 6, top - 4], [x + width + 6, top - 4], [x + width + 6, top + 9]];
-    drawShape(ctx, settings.style, roof, silhouette ? theme.ink : theme.dark, null, 5);
+    drawShape(ctx, settings.style, roof, theme.dark, null, 5);
     if (!minimal) {
-        drawShape(ctx, settings.style, [[x + 15, top], [x + 15, top - 21], [x + 34, top - 21], [x + 34, top]], silhouette ? theme.ink : theme.dark, null, 4);
+        drawShape(ctx, settings.style, [[x + 15, top], [x + 15, top - 21], [x + 34, top - 21], [x + 34, top]], theme.dark, null, 4);
         if (x > 800) {
             drawShape(ctx, settings.style, [[x + 60, top - 5], [x + 63, top - 38], [x + 101, top - 38], [x + 105, top - 5]], body, theme.dark, 5);
             line(ctx, [[x + 82, top - 40], [x + 82, top - 58]], body, 3);
         }
     }
-    // В силуэтном стиле днём фасад сплошной; ночью видны редкие огни.
-    if (silhouette && settings.lighting === 'day') return;
     const columns = minimal ? 2 : Math.floor((width - 24) / 25);
     const rows = minimal ? 2 : Math.floor((height - 48) / 33);
     for (let row = 0; row < rows; row++) {
         for (let column = 0; column < columns; column++) {
             const isLit = settings.lighting !== 'day' && (row + column) % 3 !== 0;
-            if (silhouette && !isLit) continue;
             const wx = x + 15 + column * (width - 30) / columns;
             const wy = top + 23 + row * 33;
             const color = isLit ? mix(theme.accent, '#fff1bb', .45) : mix(theme.light, theme.sky[0], .25);
             drawShape(ctx, settings.style, [[wx, wy], [wx + 13, wy], [wx + 13, wy + 20], [wx, wy + 20]], color, null, 5);
-            if (minimal || silhouette) continue;
+            if (minimal) continue;
             if (settings.style === 'pixel') {
                 pixelRect(ctx, wx - 3, wy + 20, 19, 3, theme.dark);
                 pixelRect(ctx, wx + 6, wy, 3, 20, theme.shade);
@@ -85,7 +79,7 @@ function drawBuilding(ctx, settings, theme, x, base, width, height) {
             }
         }
     }
-    if (minimal || silhouette) return;
+    if (minimal) return;
     const doorX = x + width * .45;
     drawShape(ctx, settings.style, [[doorX, base], [doorX, base - 35], [doorX + 22, base - 35], [doorX + 22, base]], theme.ink, null, 7);
     if (settings.style === 'pixel') {
